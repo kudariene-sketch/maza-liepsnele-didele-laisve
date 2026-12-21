@@ -8,6 +8,19 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="book.js"></script>
   <script defer src="game.js"></script>
+<style id="lk-author-privacy-style">
+.lk-author-privacy{max-width:1440px;margin:12px auto 0;padding:9px 13px;border-top:1px solid #6f6a58;color:#c7d1dc;font-size:.88rem;line-height:1.55;text-align:left;overflow-wrap:anywhere}
+.lk-author-privacy .lk-author-credit{color:#f3d9a1;font-weight:700;margin:0}
+.lk-author-privacy details{background:transparent;border:0;padding:0;margin:3px 0 0;color:inherit}
+.lk-author-privacy summary{display:list-item;cursor:pointer;color:#f5dcad;font-weight:650;padding:4px 0;min-height:30px}
+.lk-author-privacy summary:focus-visible,.lk-author-privacy a:focus-visible{outline:2px solid #fff1bb;outline-offset:3px}
+.lk-author-privacy details[open]{background:#192838;border:1px solid #52616e;border-radius:10px;padding:8px 13px;margin-top:8px}
+.lk-author-privacy .lk-policy-text{max-width:1000px;padding:4px 0 5px}
+.lk-author-privacy p{margin:7px 0;color:inherit}
+.lk-author-privacy a{color:#f7dca0;text-decoration:underline;text-underline-offset:2px}
+.lk-author-privacy .lk-policy-date{font-size:.79rem;color:#c2cbd5}
+@media(max-width:600px){.lk-author-privacy{padding:9px 6px;font-size:.86rem}.lk-author-privacy details[open]{padding:7px 10px}}
+</style>
 </head>
 <body>
   <div class="game" id="game" data-phase="start">
@@ -490,7 +503,8 @@
           </div>
         </section>
       </section>
-    </main>
+    <footer class="lk-author-privacy" aria-label="Autorystė ir privatumo sąlygos"><p class="lk-author-credit">© 2026 Sigita Koroliovė</p><details><summary>Autorystė ir privatumo sąlygos</summary><div class="lk-policy-text"><p>Idėja ir pedagoginis turinys. Sukurta pasitelkiant DI. Visos teisės saugomos, išskyrus atskirai pažymėtų šaltinių licencijas.</p><p><strong>Privatumas.</strong> Žaidimui nereikia paskyros ar registracijos. Užduočių atsakymai ir žaidimo pažanga apdorojami naršyklėje, žaidimo autorei nesiunčiami. Žaidimo kodas nenaudoja reklamos, lankomumo analitikos ar sekimo slapukų.</p><p><strong>Vietinis nustatymas.</strong> Naršyklės vietinėje saugykloje išsaugomas pasirinkimas „Mažiau judesio“. Jį galima pašalinti išvalius šios svetainės duomenis naršyklėje. Knyga ir apdovanojimas parengiami atsisiųsti įrenginyje; įvesti vardo nereikia.</p><p><strong>Svetainės talpinimas.</strong> Jei žaidimas atidaromas „GitHub Pages“, šios paslaugos teikėjas saugumo tikslais fiksuoja ir saugo lankytojo IP adresą. Daugiau: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">„GitHub Pages“ duomenų rinkimas</a> ir <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">„GitHub“ privatumo politika</a>.</p><p><strong>Išorinės nuorodos.</strong> Atidarius kitų svetainių nuorodas taikomos tų svetainių privatumo sąlygos.</p><p>Klausimams apie žaidimą: <a href="https://www.korsigita.com/" target="_blank" rel="noopener noreferrer">www.korsigita.com</a>.</p><p class="lk-policy-date">Atnaujinta 2026-12-21.</p></div></details></footer>
+</main>
     <dialog id="resetDialog" aria-labelledby="resetTitle">
       <h2 id="resetTitle">Pradėti iš naujo?</h2>
       <p>Grįši į pirmąją sceną.</p>
