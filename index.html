@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2c">
+  <title>Maža liepsnelė – didelė laisvė | Laisvės kodas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="book.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <div class="game" id="game" data-phase="start">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="asset--bendra--pradzia--logotipas.webp" alt="Laisvės kodas" width="1536" height="1024">
+        <div class="title-group">
+          <h1>Maža liepsnelė – didelė laisvė</h1>
+          <p>Laisvės gynėjų dienai</p>
+        </div>
+      </div>
+      <nav class="tools" aria-label="Žaidimo valdymas">
+        <button id="motionToggle" class="tool" aria-pressed="false" type="button">Mažiau judesio</button>
+        <button id="fullscreenToggle" class="tool" type="button">Visas ekranas</button>
+        <button id="resetBtn" class="tool" type="button">Iš naujo</button>
+      </nav>
+    </header>
+    <main>
+      <section class="scene-shell" aria-label="Interaktyvi Laisvės knyga">
+        <div class="scene" id="scene">
+          <div class="intro-world" id="introWorld">
+            <img class="room" src="asset--bendra--pradzia--ziemos-vilnius.webp" alt="Jaukus kambarys. Už lango matyti apsnigtas Vilnius ir Gedimino bokštas." width="1672" height="941">
+            <div class="candle-light" aria-hidden="true"></div>
+            <div class="contact-shadow book-shadow" aria-hidden="true"></div>
+            <div class="contact-shadow candle-shadow" aria-hidden="true"></div>
+            <button type="button" class="object book" id="bookBtn" disabled aria-label="Uždara Laisvės knyga. Pirmiausia uždek žvakutę.">
+              <img src="asset--bendra--knyga--uzdara.webp" alt="" width="1312" height="1199">
+              <span class="object-glow" aria-hidden="true"></span>
+            </button>
+            <img class="open-book" id="openBook" src="asset--bendra--knyga--atversta.webp" alt="" width="1536" height="1024">
+            <button type="button" class="object candle" id="candleBtn" aria-label="Uždek virtualią žvakutę">
+              <img class="candle-off" src="asset--bendra--zvake--neuzdegta.webp" alt="" width="495" height="965">
+              <img class="candle-on" src="asset--bendra--zvake--deganti.webp" alt="" width="495" height="965">
+              <span class="candle-target" aria-hidden="true"></span>
+            </button>
+            <div class="rising-flame" aria-hidden="true">
+              <img src="asset--bendra--zvake--liepsna.webp" alt="" width="446" height="650">
+            </div>
+            <img class="sviesele" id="sviesele" src="asset--bendra--sviesele--dziaugiasi.webp" alt="Švieselė su geltonu, žaliu ir raudonu šaliku." width="1159" height="1357">
+          </div>
+          <div class="page-world" id="pageWorld" hidden>
+            <h2 class="page-title">Mano Lietuva</h2>
+            <div class="landscape-book">
+              <img class="landscape-base" src="asset--01-mano-lietuva--knyga-peizazas.webp" alt="Atversta erdvinė knyga su Lietuvos kraštovaizdžiu." width="1536" height="1024">
+              <div id="landscapeLife" class="landscape-life" hidden>
+                <img class="landscape-flag" src="asset--01-mano-lietuva--trispalve.webp" alt="Trispalvė virš Gedimino bokšto." width="1536" height="1024">
+                <img class="landscape-stork" src="asset--01-mano-lietuva--gandras.webp" alt="Skrendantis gandras." width="1536" height="1024">
+                <img class="landscape-boat" src="asset--01-mano-lietuva--burlaivis.webp" alt="Plaukiantis burlaivis." width="1536" height="1024">
+              </div>
+            </div>
+            <img class="page-guide" src="asset--bendra--sviesele--smalsi.webp" alt="Smalsi Švieselė." width="1107" height="1421">
+          </div>
+          <div class="page-world" id="pageTwoWorld" hidden>
+            <h2 class="page-title">Mano balsas</h2>
+            <div class="voice-park">
+              <img class="voice-park-base" src="asset--02-mano-balsas--knyga-parkas.webp" alt="Atversta erdvinė knyga su parku." width="1672" height="941">
+              <div class="voice-collection" role="group" aria-label="Atrasti bendravimo būdai">
+                <div class="voice-token" id="token-kalbeti" data-method="kalbeti" style="--token-index:0" hidden><img src="asset--02-mano-balsas--simboliai--kalbeti.webp" alt="Kalba" width="1536" height="1024"></div>
+                <div class="voice-token" id="token-gestai" data-method="gestai" style="--token-index:1" hidden><img src="asset--02-mano-balsas--simboliai--gestai.webp" alt="Bendrauja gestų kalba" width="1536" height="1024"></div>
+                <div class="voice-token" id="token-rasyti" data-method="rasyti" style="--token-index:2" hidden><img src="asset--02-mano-balsas--simboliai--rasyti.webp" alt="Rašo" width="1536" height="1024"></div>
+                <div class="voice-token" id="token-piesti" data-method="piesti" style="--token-index:3" hidden><img src="asset--02-mano-balsas--simboliai--piesti.webp" alt="Piešia" width="1536" height="1024"></div>
+                <div class="voice-token" id="token-komunikacijos-lentele" data-method="komunikacijos-lentele" style="--token-index:4" hidden><img src="asset--02-mano-balsas--simboliai--komunikacijos-lentele.webp" alt="Rodo paveikslėlius" width="1536" height="1024"></div>
+              </div>
+            </div>
+            <div class="voice-focus" id="voiceFocus">
+              <div class="voice-vignette" id="vignette-kalbeti" hidden>
+                <img class="voice-child" src="asset--02-mano-balsas--vaikai--kalbeti.webp" alt="Mergaitė pravėrusi burną. Šalia burnos matyti garso brūkšneliai." width="1142" height="1377">
+                <div class="voice-bubble voice-bubble-text" id="bubble-kalbeti" hidden><img src="asset--02-mano-balsas--debeseliai--tuscias.webp" alt="" width="1536" height="1024"><span class="voice-word">LABAS!</span></div>
+              </div>
+              <div class="voice-vignette" id="vignette-gestai" hidden>
+                <img class="voice-child" src="asset--02-mano-balsas--vaikai--gestai-lietuva.webp" alt="Berniukas laiko ranką prie kaktos." width="1184" height="1328">
+                <div class="voice-bubble voice-bubble-text" id="bubble-gestai" hidden><img src="asset--02-mano-balsas--debeseliai--tuscias.webp" alt="" width="1536" height="1024"><span class="voice-word">LIETUVA</span></div>
+              </div>
+              <div class="voice-vignette" id="vignette-rasyti" hidden>
+                <img class="voice-child" src="asset--02-mano-balsas--vaikai--rasyti.webp" alt="Mergaitė laiko rašiklį prie užrašų knygelės." width="1184" height="1328">
+                <div class="voice-bubble voice-bubble-text" id="bubble-rasyti" hidden><img src="asset--02-mano-balsas--debeseliai--tuscias.webp" alt="" width="1536" height="1024"><span class="voice-word">DRAUGAS</span></div>
+              </div>
+              <div class="voice-vignette" id="vignette-piesti" hidden>
+                <img class="voice-child" src="asset--02-mano-balsas--vaikai--piesti.webp" alt="Berniukas laiko spalvotą pieštuką. Lape – saulė." width="1184" height="1328">
+                <div class="voice-bubble voice-bubble-text" id="bubble-piesti" hidden><img src="asset--02-mano-balsas--debeseliai--tuscias.webp" alt="" width="1536" height="1024"><span class="voice-word">SAULĖ</span></div>
+              </div>
+              <div class="voice-vignette" id="vignette-komunikacijos-lentele" hidden>
+                <img class="voice-child" src="asset--02-mano-balsas--vaikai--komunikacijos-lentele.webp" alt="Berniukas rodo į lentos paveikslėlį." width="1184" height="1328">
+                <div class="voice-bubble voice-bubble-text" id="bubble-komunikacijos-lentele" hidden><img src="asset--02-mano-balsas--debeseliai--tuscias.webp" alt="" width="1536" height="1024"><span class="voice-word">SĄSIUVINIS</span></div>
+              </div>
+            </div>
+            <img class="page-guide voice-summary-guide" id="voiceSummaryGuide" src="asset--bendra--sviesele--smalsi.webp" alt="Švieselė." width="1107" height="1421" hidden>
+          </div>
+          <div class="page-world" id="pageThreeWorld" hidden>
+            <h2 class="page-title">Aš galiu rinktis</h2>
+            <div class="choice-tree-visual">
+              <img class="choice-tree-base" src="asset--03-pasirinkimu-medis--knyga-medis.webp" alt="Atversta erdvinė knyga su pasirinkimų medžiu." width="1536" height="1024">
+              <div class="tree-sprout tree-position-0" id="sprout-book" hidden>
+                <img class="tree-branch" src="asset--03-pasirinkimu-medis--sakele.webp" alt="" width="1774" height="887">
+                <img class="tree-glow" src="asset--bendra--efektai--auksine-sviesa.webp" alt="" width="1536" height="1024">
+              </div>
+              <div class="tree-sprout tree-position-1" id="sprout-toy" hidden>
+                <img class="tree-branch" src="asset--03-pasirinkimu-medis--sakele.webp" alt="" width="1774" height="887">
+                <img class="tree-glow" src="asset--bendra--efektai--auksine-sviesa.webp" alt="" width="1536" height="1024">
+              </div>
+              <div class="tree-sprout tree-position-2" id="sprout-activity" hidden>
+                <img class="tree-branch" src="asset--03-pasirinkimu-medis--sakele.webp" alt="" width="1774" height="887">
+                <img class="tree-glow" src="asset--bendra--efektai--auksine-sviesa.webp" alt="" width="1536" height="1024">
+              </div>
+              <div class="tree-sprout tree-position-3" id="sprout-color" hidden>
+                <img class="tree-branch" src="asset--03-pasirinkimu-medis--sakele.webp" alt="" width="1774" height="887">
+                <img class="tree-glow" src="asset--bendra--efektai--auksine-sviesa.webp" alt="" width="1536" height="1024">
+              </div>
+              <div class="tree-sprout tree-position-4" id="sprout-friends" hidden>
+                <img class="tree-branch" src="asset--03-pasirinkimu-medis--sakele.webp" alt="" width="1774" height="887">
+                <img class="tree-glow" src="asset--bendra--efektai--auksine-sviesa.webp" alt="" width="1536" height="1024">
+              </div>
+            </div>
+            <div class="tree-collection" id="treeCollection" role="group" aria-label="Tavo patvirtinti pasirinkimai" hidden>
+              <div class="tree-choice tree-position-0" id="tree-choice-book" hidden>
+                <img id="tree-image-book" class="tree-choice-image" src="asset--03-pasirinkimu-medis--knygos--pasaka.webp" alt="" width="1312" height="1199">
+                <span id="tree-label-book"></span>
+              </div>
+              <div class="tree-choice tree-position-1" id="tree-choice-toy" hidden>
+                <img id="tree-image-toy" class="tree-choice-image" src="asset--03-pasirinkimu-medis--zaislai--delione.webp" alt="" width="1312" height="1199">
+                <span id="tree-label-toy"></span>
+              </div>
+              <div class="tree-choice tree-position-2" id="tree-choice-activity" hidden>
+                <img id="tree-image-activity" class="tree-choice-image" src="asset--03-pasirinkimu-medis--veiklos--sokti.webp" alt="" width="1254" height="1254">
+                <span id="tree-label-activity"></span>
+              </div>
+              <div class="tree-choice tree-position-3" id="tree-choice-color" hidden>
+                <img id="tree-image-color" class="tree-choice-image" src="asset--03-pasirinkimu-medis--spalvos--geltona.webp" alt="" width="1254" height="1254">
+                <span id="tree-label-color"></span>
+              </div>
+              <div class="tree-choice tree-position-4" id="tree-choice-friends" hidden>
+                <img id="tree-image-friends" class="tree-choice-image" src="asset--03-pasirinkimu-medis--draugai--stalo-zaidimas.webp" alt="" width="1536" height="1024">
+                <span id="tree-label-friends"></span>
+              </div>
+            </div>
+          </div>
+          <div class="page-world" id="pageFourWorld" hidden>
+            <h2 class="page-title">Laisvę saugome kartu</h2>
+            <div class="bridge-landscape">
+              <img class="bridge-base" src="asset--04-vienybes-tiltas--sluoksniai--knyga-be-tilto.webp" alt="Atversta erdvinė knyga su upeliu." width="1672" height="941">
+              <img id="bridge-part-1" class="bridge-layer" src="asset--04-vienybes-tiltas--sluoksniai--tiltas-01.webp" alt="" width="1672" height="941" hidden>
+              <img id="bridge-part-2" class="bridge-layer" src="asset--04-vienybes-tiltas--sluoksniai--tiltas-02.webp" alt="" width="1672" height="941" hidden>
+              <img id="bridge-part-3" class="bridge-layer" src="asset--04-vienybes-tiltas--sluoksniai--tiltas-03.webp" alt="" width="1672" height="941" hidden>
+              <img id="bridge-part-4" class="bridge-layer" src="asset--04-vienybes-tiltas--sluoksniai--tiltas-04.webp" alt="" width="1672" height="941" hidden>
+              <img id="bridge-part-5" class="bridge-layer" src="asset--04-vienybes-tiltas--sluoksniai--tiltas-05.webp" alt="" width="1672" height="941" hidden>
+              <img id="bridge-girl" class="bridge-kid bridge-girl" src="asset--04-vienybes-tiltas--mergaite-kaire.webp" alt="Mergaitė kairiajame krante." width="1254" height="1254">
+              <img id="bridge-boy" class="bridge-kid bridge-boy" src="asset--04-vienybes-tiltas--berniukas-desine.webp" alt="Berniukas dešiniajame krante." width="1254" height="1254">
+            </div>
+          </div>
+          <div class="page-world" id="pageFiveWorld" hidden>
+            <h2 class="page-title">Kartu esame stiprūs</h2>
+            <div class="chain-landscape" role="group" aria-label="Šešių žmonių vietos">
+              <img class="chain-base" src="asset--05-vienybes-grandine--knyga-takas.webp" alt="Atversta knyga su plačiu taku." width="1672" height="941">
+              <div class="chain-glow" id="chainGlow" aria-hidden="true" hidden></div>
+              <button type="button" class="chain-slot chain-mergaite" id="chain-slot-mergaite" aria-label="Mergaitės siluetas" style="--chain-x:15.0971%;--chain-w:11.3365%;"><span class="chain-cutout"><img src="asset--05-vienybes-grandine--01-mergaite.webp" alt="" width="1254" height="1254" draggable="false"></span></button>
+              <button type="button" class="chain-slot chain-berniukas" id="chain-slot-berniukas" aria-label="Berniuko siluetas" style="--chain-x:26.0336%;--chain-w:11.0788%;"><span class="chain-cutout"><img src="asset--05-vienybes-grandine--02-berniukas.webp" alt="" width="1254" height="1254" draggable="false"></span></button>
+              <button type="button" class="chain-slot chain-jaunuolis" id="chain-slot-jaunuolis" aria-label="Jaunuolio siluetas" style="--chain-x:36.7124%;--chain-w:13.1773%;"><span class="chain-cutout"><img src="asset--05-vienybes-grandine--03-jaunuolis.webp" alt="" width="1086" height="1448" draggable="false"></span></button>
+              <button type="button" class="chain-slot chain-moteris" id="chain-slot-moteris" aria-label="Moters siluetas" style="--chain-x:49.4896%;--chain-w:10.6742%;"><span class="chain-cutout"><img src="asset--05-vienybes-grandine--04-moteris.webp" alt="" width="1254" height="1254" draggable="false"></span></button>
+              <button type="button" class="chain-slot chain-vyras" id="chain-slot-vyras" aria-label="Vyro siluetas" style="--chain-x:59.7638%;--chain-w:12.8183%;"><span class="chain-cutout"><img src="asset--05-vienybes-grandine--05-vyras.webp" alt="" width="1254" height="1254" draggable="false"></span></button>
+              <button type="button" class="chain-slot chain-senele" id="chain-slot-senele" aria-label="Senelės siluetas" style="--chain-x:72.1821%;--chain-w:12.7208%;"><span class="chain-cutout"><img src="asset--05-vienybes-grandine--06-senele.webp" alt="" width="1254" height="1254" draggable="false"></span></button>
+            </div>
+          </div>
+          <div class="page-world" id="pageSixWorld" hidden>
+            <header class="history-header">
+              <h2 id="historyTitle">Naktis, kurios nepamiršome</h2>
+              <span id="historyProgress" class="history-progress" hidden></span>
+            </header>
+            <div class="history-intro" id="historyIntro" hidden>
+              <img src="asset--bendra--knyga--atversta.webp" alt="Atversta Laisvės knyga." width="1536" height="1024">
+            </div>
+            <figure class="history-story" id="historyStory" hidden>
+              <div class="history-photo">
+                <img id="history-scene-0" class="history-image" src="asset--06-istorija--scenos--01-laisva-lietuva.webp" alt="Žmonės su Lietuvos vėliavomis džiaugiasi atkurta nepriklausomybe." width="1672" height="941" hidden>
+                <img id="history-scene-1" class="history-image" src="asset--06-istorija--scenos--02-pavojus-laisvei.webp" alt="Žiemiškas Vilnius ir televizijos bokštas." width="1672" height="941" hidden>
+                <img id="history-scene-2" class="history-image" src="asset--06-istorija--scenos--03-zmoniu-vienybe.webp" alt="Susikibę žmonės su Lietuvos vėliavomis." width="1672" height="941" hidden>
+                <img id="history-scene-3" class="history-image" src="asset--06-istorija--scenos--04-skaudi-netektis.webp" alt="Žmonės tyliai prisimena žuvusiuosius prie gėlių ir žvakučių." width="1672" height="941" hidden>
+                <img id="history-scene-4" class="history-image" src="asset--06-istorija--scenos--05-issaugota-laisve.webp" alt="Lietuvos vėliava švintant." width="1672" height="941" hidden>
+                <img id="history-scene-5" class="history-image" src="asset--06-istorija--scenos--06-atminties-sviesa.webp" alt="Šių dienų šeima prie atminimo žvakučių, įsegtais neužmirštuolių ženkleliais." width="1672" height="941" hidden>
+              </div>
+              <figcaption class="history-caption">
+                <span id="historySceneName"></span>
+                <span class="history-art-note">Meninė iliustracija</span>
+              </figcaption>
+            </figure>
+            <section id="historyQuizIntro" class="history-quiz-intro" hidden>
+              <img src="asset--bendra--sviesele--mastanti.webp" alt="" width="1114" height="1412">
+            </section>
+            <section class="history-quiz" id="historyQuiz" aria-labelledby="historyQuestion" hidden>
+              <h3 id="historyQuestion"></h3>
+                <div class="history-option-set" id="history-group-0" role="group" aria-labelledby="historyQuestion" hidden>
+                  <button type="button" class="history-card" id="history-answer-0-good">
+                    <img src="asset--06-istorija--atsakymai--laisve.webp" alt="" width="1254" height="1254">
+                    <span>Lietuvos laisvę</span>
+                  </button>
+                  <button type="button" class="history-card" id="history-answer-0-bad">
+                    <img src="asset--06-istorija--atsakymai--gamta.webp" alt="" width="1254" height="1254">
+                    <span>Lietuvos gamtą</span>
+                  </button>
+                </div>
+                <div class="history-option-set" id="history-group-1" role="group" aria-labelledby="historyQuestion" hidden>
+                  <button type="button" class="history-card" id="history-answer-1-good">
+                    <img src="asset--06-istorija--atsakymai--sausio-13.webp" alt="" width="1254" height="1254">
+                    <span>Sausio 13 dieną</span>
+                  </button>
+                  <button type="button" class="history-card" id="history-answer-1-bad">
+                    <img src="asset--06-istorija--atsakymai--kovo-11.webp" alt="" width="1254" height="1254">
+                    <span>Kovo 11 dieną</span>
+                  </button>
+                </div>
+                <div class="history-option-set" id="history-group-2" role="group" aria-labelledby="historyQuestion" hidden>
+                  <button type="button" class="history-card" id="history-answer-2-good">
+                    <img src="asset--06-istorija--atsakymai--zvakute.webp" alt="" width="1254" height="1254">
+                    <span>Uždegame atminimo žvakutę</span>
+                  </button>
+                  <button type="button" class="history-card" id="history-answer-2-bad">
+                    <img src="asset--06-istorija--atsakymai--fejerverkai.webp" alt="" width="1254" height="1254">
+                    <span>Leidžiame fejerverkus</span>
+                  </button>
+                </div>
+                <div class="history-option-set" id="history-group-3" role="group" aria-labelledby="historyQuestion" hidden>
+                  <button type="button" class="history-card" id="history-answer-3-good">
+                    <img src="asset--06-istorija--atsakymai--neuzmirstuole.webp" alt="" width="1254" height="1254">
+                    <span>Neužmirštuolė</span>
+                  </button>
+                  <button type="button" class="history-card" id="history-answer-3-bad">
+                    <img src="asset--06-istorija--atsakymai--naslaite.webp" alt="" width="1254" height="1254">
+                    <span>Našlaitė</span>
+                  </button>
+                </div>
+            </section>
+          </div>
+          <div class="page-world" id="pageSevenWorld" hidden>
+            <h2 class="page-title">Neužmiršk</h2>
+            <div class="flower-landscape" id="flowerLandscape" role="group" aria-label="Sudėk penkis žiedlapius aplink gėlės vidurėlį">
+              <img class="flower-book" src="asset--07-neuzmirsk--knyga-pieva.webp" alt="Atversta knyga su pieva." width="1671" height="941">
+              <div class="flower-glow" id="flowerGlow" aria-hidden="true" hidden></div>
+              <button type="button" class="petal-slot" id="petal-slot-0" aria-label="Viršutinė žiedlapio vieta" style="--petal-angle:0deg"><span class="petal-cutout"><img src="asset--07-neuzmirsk--ziedlapis.webp" alt="" width="1312" height="1199" draggable="false"></span></button>
+              <button type="button" class="petal-slot" id="petal-slot-1" aria-label="Viršutinė dešinioji žiedlapio vieta" style="--petal-angle:72deg"><span class="petal-cutout"><img src="asset--07-neuzmirsk--ziedlapis.webp" alt="" width="1312" height="1199" draggable="false"></span></button>
+              <button type="button" class="petal-slot" id="petal-slot-2" aria-label="Apatinė dešinioji žiedlapio vieta" style="--petal-angle:144deg"><span class="petal-cutout"><img src="asset--07-neuzmirsk--ziedlapis.webp" alt="" width="1312" height="1199" draggable="false"></span></button>
+              <button type="button" class="petal-slot" id="petal-slot-3" aria-label="Apatinė kairioji žiedlapio vieta" style="--petal-angle:216deg"><span class="petal-cutout"><img src="asset--07-neuzmirsk--ziedlapis.webp" alt="" width="1312" height="1199" draggable="false"></span></button>
+              <button type="button" class="petal-slot" id="petal-slot-4" aria-label="Viršutinė kairioji žiedlapio vieta" style="--petal-angle:288deg"><span class="petal-cutout"><img src="asset--07-neuzmirsk--ziedlapis.webp" alt="" width="1312" height="1199" draggable="false"></span></button>
+              <img class="flower-base" src="asset--07-neuzmirsk--geles-pagrindas.webp" alt="Neužmirštuolės žalias stiebas su geltonu vidurėliu." width="1199" height="1312">
+            </div>
+            <img class="flower-guide" src="asset--bendra--sviesele--mastanti.webp" alt="Susimąsčiusi Švieselė." width="1114" height="1412">
+          </div>
+          <div class="page-world" id="pageEightWorld" hidden>
+            <h2 class="page-title">Atminimo žvakutė</h2>
+            <div class="memorial-landscape">
+              <img class="memorial-book" src="asset--08-atminimo-zvakute--knyga-ziema.webp" alt="Atversta knyga su žiemišku Vilniumi." width="1670" height="941">
+              <div id="memorialGlow" class="memorial-glow" aria-hidden="true" hidden></div>
+              <div class="memorial-shadow" aria-hidden="true"></div>
+              <button type="button" class="memorial-candle" id="memorialCandle" aria-label="Uždek virtualią atminimo žvakutę">
+                <img class="memorial-candle-off" src="asset--bendra--zvake--neuzdegta.webp" alt="" width="495" height="965">
+                <img class="memorial-candle-on" src="asset--bendra--zvake--deganti.webp" alt="" width="495" height="965">
+              </button>
+              <img id="memorialFlower" class="memorial-flower" src="asset--06-istorija--atsakymai--neuzmirstuole.webp" alt="Neužmirštuolė." width="1254" height="1254" hidden>
+            </div>
+            <div id="memorialGuideBefore" class="memorial-guide memorial-guide-before">
+              <img src="asset--bendra--sviesele--mastanti.webp" alt="Susimąsčiusi Švieselė." width="1114" height="1412">
+            </div>
+            <div id="memorialGuideAfter" class="memorial-guide memorial-guide-after" hidden>
+              <img src="asset--bendra--sviesele--zvakute.webp" alt="Švieselė su atminimo žvakute." width="1312" height="1199">
+            </div>
+          </div>
+          <div class="page-world final-world" id="finalWorld" hidden>
+            <h2 class="final-title" id="finalTitle">Mano laisvės knyga</h2>
+            <div class="final-book-view" id="finalBookView" hidden>
+              <img class="final-book-art" src="asset--finalas--knyga-finalas.webp" alt="Galutinė Laisvės knyga su Lietuvos kraštovaizdžiu, žmonių grandine, tiltu ir atminimo simboliais." width="1670" height="941">
+              <div class="final-story">
+                <img class="final-avatar" src="asset--bendra--sviesele--dziaugiasi.webp" alt="Besidžiaugianti Švieselė." width="1159" height="1357">
+                <div class="final-message" id="finalMessage">
+                  <p class="final-opening">Tu perskaitei Laisvės knygą!</p>
+                  <p>Sužinojai, kas yra laisvė.<br>Supratai, kodėl ją branginame.<br>Išmokai ją saugoti.</p>
+                  <p class="final-thankyou">Ačiū, kad neši laisvės švieselę!</p>
+                </div>
+                <button class="primary final-collect" type="button" id="collectAward">Atsiimk apdovanojimą</button>
+              </div>
+              <p class="final-motto">Laisvę pažįstame. Laisvę suprantame. Laisvę saugome.</p>
+            </div>
+            <div class="final-award-view" id="finalAwardView" hidden>
+              <img class="award-preview" src="asset--finalas--apdovanojimas.webp" alt="Apvalus auksinis atminimo ženklas „LAISVĖS ŠVIESA“ su knyga, liepsna, neužmirštuole ir trispalve." width="1254" height="1254">
+              <div class="award-actions">
+                <a class="primary award-download" id="awardDownload" data-award-source="asset--finalas--apdovanojimas.png" download="Laisves-sviesa.png" target="_blank" rel="noopener" hidden>Atsisiųsti apdovanojimą</a>
+                <a class="award-open" id="awardOpen" target="_blank" rel="noopener" hidden>Atverti paveikslėlį</a>
+                <button class="tool" id="viewFinalBook" type="button">Peržiūrėti knygą</button>
+                <button class="tool" id="restartFinal" type="button">Pradėti iš naujo</button>
+              </div>
+            </div>
+            <div class="final-reader" id="finalReaderView" hidden>
+              <div class="reader-toolbar">
+                <button class="tool" id="readerBack" type="button">Grįžti prie apdovanojimo</button>
+                <button class="primary" id="readerPdf" type="button">Atsisiųsti knygą PDF formatu</button>
+                <a class="primary reader-download" id="readerPdfDownload" download="Mano-laisves-knyga.pdf" hidden>Atsisiųsti knygą PDF formatu</a>
+                <a class="reader-open" id="readerPdfOpen" target="_blank" rel="noopener" hidden>Atverti PDF</a>
+              </div>
+              <p class="reader-status" id="readerPdfStatus" role="status" hidden></p>
+              <div class="reader-nav" aria-label="Knygos vartymas">
+                <button class="tool" id="readerPrev" type="button">Ankstesnis</button>
+                <span id="readerCount" role="status" aria-live="polite">1 iš 10</span>
+                <button class="tool" id="readerNext" type="button">Kitas</button>
+                <button class="tool" id="readerZoom" type="button" aria-pressed="false">Padidinti</button>
+              </div>
+              <p class="reader-status" id="readerStatus" role="status" hidden></p>
+              <div class="reader-paper" id="readerPaper" data-zoom="false">
+                <canvas id="readerCanvas" width="1240" height="1754" role="img" aria-label="Knygos puslapis"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section class="guidance" id="gameGuidance" aria-label="Užduoties instrukcija">
+          <img id="historyAvatar" class="history-avatar" src="asset--bendra--sviesele--mastanti.webp" alt="Švieselė" width="1114" height="1412" hidden>
+          <div class="guide-copy" id="guideCopy" role="status" aria-live="polite" aria-atomic="true">
+            <p id="instruction">Paliesk žvakutę.</p>
+            <p class="prototype-note" id="prototypeNote" hidden></p>
+          </div>
+          <button type="button" class="tool history-recall" id="historyRecall" hidden>Prisimink</button>
+          <button type="button" class="primary" id="actionBtn" hidden>Toliau</button>
+        </section>
+        <section class="flag-puzzle" id="flagPuzzle" aria-label="Sudėk Lietuvos vėliavą" hidden>
+          <div class="flag-frame" role="group" aria-label="Vėliavos vietos">
+            <button type="button" class="flag-slot" id="slot0" aria-label="Viršutinė juosta"></button>
+            <button type="button" class="flag-slot" id="slot1" aria-label="Vidurinė juosta"></button>
+            <button type="button" class="flag-slot" id="slot2" aria-label="Apatinė juosta"></button>
+          </div>
+          <div class="color-tray" id="colorTray" role="group" aria-label="Spalvos">
+            <button type="button" class="flag-color" id="color-yellow" data-color="yellow" draggable="true" aria-pressed="false">Geltona</button>
+            <button type="button" class="flag-color" id="color-green" data-color="green" draggable="true" aria-pressed="false">Žalia</button>
+            <button type="button" class="flag-color" id="color-red" data-color="red" draggable="true" aria-pressed="false">Raudona</button>
+          </div>
+        </section>
+        <section class="voice-options" id="voiceOptions" aria-label="Bendravimo būdai" hidden>
+          <button type="button" class="voice-option" id="voice-gestai"><img src="asset--02-mano-balsas--simboliai--gestai.webp" alt="" width="1536" height="1024"><span>Bendrauja gestų kalba</span></button>
+          <button type="button" class="voice-option" id="voice-rasyti"><img src="asset--02-mano-balsas--simboliai--rasyti.webp" alt="" width="1536" height="1024"><span>Rašo</span></button>
+          <button type="button" class="voice-option" id="voice-kalbeti"><img src="asset--02-mano-balsas--simboliai--kalbeti.webp" alt="" width="1536" height="1024"><span>Kalba</span></button>
+          <button type="button" class="voice-option" id="voice-komunikacijos-lentele"><img src="asset--02-mano-balsas--simboliai--komunikacijos-lentele.webp" alt="" width="1536" height="1024"><span>Rodo paveikslėlius</span></button>
+          <button type="button" class="voice-option" id="voice-piesti"><img src="asset--02-mano-balsas--simboliai--piesti.webp" alt="" width="1536" height="1024"><span>Piešia</span></button>
+        </section>
+        <section class="choice-options" id="choiceOptions" aria-label="Pasirinkimai" hidden>
+          <div class="choice-option-set" id="choice-group-book" role="group" aria-label="Pasirink vieną variantą" hidden>
+            <button type="button" class="choice-option" id="choice-book-pasaka" aria-pressed="false">
+              <img id="choice-img-book-pasaka" class="choice-option-image" src="asset--03-pasirinkimu-medis--knygos--pasaka.webp" alt="" width="1312" height="1199">
+              <span class="choice-option-label">Pasaką</span>
+              <span class="choice-selection" aria-hidden="true">Tavo pasirinkimas</span>
+            </button>
+            <button type="button" class="choice-option" id="choice-book-eziukas" aria-pressed="false">
+              <img id="choice-img-book-eziukas" class="choice-option-image" src="asset--03-pasirinkimu-medis--knygos--eziukas.webp" alt="" width="1312" height="1199">
+              <span class="choice-option-label">Apie ežiuką</span>
+              <span class="choice-selection" aria-hidden="true">Tavo pasirinkimas</span>
+            </button>
+            <button type="button" class="choice-option" id="choice-book-kosmosas" aria-pressed="false">
+              <img id="choice-img-book-kosmosas" class="choice-option-image" src="asset--03-pasirinkimu-medis--knygos--kosmosas.webp" alt="" width="1312" height="1199">
+              <span class="choice-option-label">Apie kosmosą</span>
+              <span class="choice-selection" aria-hidden="true">Tavo pasirinkimas</span>
+            </button>
+          </div>
+          <div class="choice-option-set" id="choice-group-toy" role="group" aria-label="Pasirink vieną variantą" hidden>
+            <button type="button" class="choice-option" id="choice-toy-delione" aria-pressed="false">
+              <img id="choice-img-toy-delione" class="choice-option-image" src="asset--03-pasirinkimu-medis--zaislai--delione.webp" alt="" width="1312" height="1199">
+              <span class="choice-option-label">Dėlionė</span>
+              <span class="choice-selection" aria-hidden="true">Tavo pasirinkimas</span>
+            </button>
+            <button type="button" class="choice-option" id="choice-toy-kamuolys" aria-pressed="false">
+              <img id="choice-img-toy-kamuolys" class="choice-option-image" src="asset--03-pasirinkimu-medis--zaislai--kamuolys.webp" alt="" width="1312" height="1199">
+              <span class="choice-option-label">Kamuolys</span>
+              <span class="choice-selection" aria-hidden="true">Tavo pasirinkimas</span>
+            </button>
+            <button type="button" class="choice-option" id="choice-toy-kaladeles" aria-pressed="false">
+              <img id="choice-img-toy-kaladeles" class="choice-option-image" src="asset--03-pasirinkimu-medis--zaislai--kaladeles.webp" alt="" width="1312" height="1199">
+              <span class="choice-option-label">Kaladėlės</span>
+              <span class="choice-selection" aria-hidden="true">Tavo pasirinkimas</span>
+            </button>
+          </div>
+          <div class="choice-option-set" id="choice-group-activity" role="group" aria-label="Pasirink vieną variantą" hidden>
+            <button type="button" class="choice-option" id="choice-activity-sokti" aria-pressed="false">
+              <img id="choice-img-activity-sokti" class="choice-option-image" src="asset--03-pasirinkimu-medis--veiklos--sokti.webp" alt="" width="1254" height="1254">
+              <span class="choice-option-label">Šokti</span>
+              <span class="choice-selection" aria-hidden="true">Tavo pasirinkimas</span>
+            </button>
+            <button type="button" class="choice-option" id="choice-activity-dainuoti" aria-pressed="false">
+              <img id="choice-img-activity-dainuoti" class="choice-option-image" src="asset--03-pasirinkimu-medis--veiklos--dainuoti.webp" alt="" width="1254" height="1254">
+              <span class="choice-option-label">Dainuoti</span>
+              <span class="choice-selection" aria-hidden="true">Tavo pasirinkimas</span>
+            </button>
+            <button type="button" class="choice-option" id="choice-activity-sportuoti" aria-pressed="false">
+              <img id="choice-img-activity-sportuoti" class="choice-option-image" src="asset--03-pasirinkimu-medis--veiklos--sportuoti.webp" alt="" width="1254" height="1254">
+              <span class="choice-option-label">Žaisti futbolą</span>
+              <span class="choice-selection" aria-hidden="true">Tavo pasirinkimas</span>
+            </button>
+          </div>
+          <div class="choice-option-set" id="choice-group-color" role="group" aria-label="Pasirink vieną variantą" hidden>
+            <button type="button" class="choice-option" id="choice-color-geltona" aria-pressed="false">
+              <img id="choice-img-color-geltona" class="choice-option-image" src="asset--03-pasirinkimu-medis--spalvos--geltona.webp" alt="" width="1254" height="1254">
+              <span class="choice-option-label">Geltona</span>
+              <span class="choice-selection" aria-hidden="true">Tavo pasirinkimas</span>
+            </button>
+            <button type="button" class="choice-option" id="choice-color-zalia" aria-pressed="false">
+              <img id="choice-img-color-zalia" class="choice-option-image" src="asset--03-pasirinkimu-medis--spalvos--zalia.webp" alt="" width="1254" height="1254">
+              <span class="choice-option-label">Žalia</span>
+              <span class="choice-selection" aria-hidden="true">Tavo pasirinkimas</span>
+            </button>
+            <button type="button" class="choice-option" id="choice-color-raudona" aria-pressed="false">
+              <img id="choice-img-color-raudona" class="choice-option-image" src="asset--03-pasirinkimu-medis--spalvos--raudona.webp" alt="" width="1536" height="1024">
+              <span class="choice-option-label">Raudona</span>
+              <span class="choice-selection" aria-hidden="true">Tavo pasirinkimas</span>
+            </button>
+          </div>
+          <div class="choice-option-set" id="choice-group-friends" role="group" aria-label="Pasirink vieną variantą" hidden>
+            <button type="button" class="choice-option" id="choice-friends-stalo-zaidimas" aria-pressed="false">
+              <img id="choice-img-friends-stalo-zaidimas" class="choice-option-image" src="asset--03-pasirinkimu-medis--draugai--stalo-zaidimas.webp" alt="" width="1536" height="1024">
+              <span class="choice-option-label">Žaisti stalo žaidimą</span>
+              <span class="choice-selection" aria-hidden="true">Tavo pasirinkimas</span>
+            </button>
+            <button type="button" class="choice-option" id="choice-friends-aitvaras" aria-pressed="false">
+              <img id="choice-img-friends-aitvaras" class="choice-option-image" src="asset--03-pasirinkimu-medis--draugai--aitvaras.webp" alt="" width="1536" height="1024">
+              <span class="choice-option-label">Leisti aitvarą</span>
+              <span class="choice-selection" aria-hidden="true">Tavo pasirinkimas</span>
+            </button>
+            <button type="button" class="choice-option" id="choice-friends-smelio-pilis" aria-pressed="false">
+              <img id="choice-img-friends-smelio-pilis" class="choice-option-image" src="asset--03-pasirinkimu-medis--draugai--smelio-pilis.webp" alt="" width="1536" height="1024">
+              <span class="choice-option-label">Statyti smėlio pilį</span>
+              <span class="choice-selection" aria-hidden="true">Tavo pasirinkimas</span>
+            </button>
+          </div>
+        </section>
+        <section class="petal-tray" id="petalTray" aria-label="Penki mėlyni žiedlapiai" hidden>
+          <button type="button" class="petal-piece" id="petal-piece-0" aria-label="1-as žiedlapis" aria-pressed="false" draggable="true"><span class="petal-portrait"><span class="petal-cutout"><img src="asset--07-neuzmirsk--ziedlapis.webp" alt="" width="1312" height="1199" draggable="false"></span></span></button>
+          <button type="button" class="petal-piece" id="petal-piece-1" aria-label="2-as žiedlapis" aria-pressed="false" draggable="true"><span class="petal-portrait"><span class="petal-cutout"><img src="asset--07-neuzmirsk--ziedlapis.webp" alt="" width="1312" height="1199" draggable="false"></span></span></button>
+          <button type="button" class="petal-piece" id="petal-piece-2" aria-label="3-as žiedlapis" aria-pressed="false" draggable="true"><span class="petal-portrait"><span class="petal-cutout"><img src="asset--07-neuzmirsk--ziedlapis.webp" alt="" width="1312" height="1199" draggable="false"></span></span></button>
+          <button type="button" class="petal-piece" id="petal-piece-3" aria-label="4-as žiedlapis" aria-pressed="false" draggable="true"><span class="petal-portrait"><span class="petal-cutout"><img src="asset--07-neuzmirsk--ziedlapis.webp" alt="" width="1312" height="1199" draggable="false"></span></span></button>
+          <button type="button" class="petal-piece" id="petal-piece-4" aria-label="5-as žiedlapis" aria-pressed="false" draggable="true"><span class="petal-portrait"><span class="petal-cutout"><img src="asset--07-neuzmirsk--ziedlapis.webp" alt="" width="1312" height="1199" draggable="false"></span></span></button>
+        </section>
+        <section class="chain-tray" id="chainTray" aria-label="Pasirink žmogų" hidden>
+          <button type="button" class="chain-piece chain-mergaite" id="chain-piece-mergaite" aria-label="Mergaitė" aria-pressed="false" draggable="true"><span class="chain-portrait"><span class="chain-cutout"><img src="asset--05-vienybes-grandine--01-mergaite.webp" alt="" width="1254" height="1254" draggable="false"></span></span></button>
+          <button type="button" class="chain-piece chain-berniukas" id="chain-piece-berniukas" aria-label="Berniukas" aria-pressed="false" draggable="true"><span class="chain-portrait"><span class="chain-cutout"><img src="asset--05-vienybes-grandine--02-berniukas.webp" alt="" width="1254" height="1254" draggable="false"></span></span></button>
+          <button type="button" class="chain-piece chain-jaunuolis" id="chain-piece-jaunuolis" aria-label="Jaunuolis" aria-pressed="false" draggable="true"><span class="chain-portrait"><span class="chain-cutout"><img src="asset--05-vienybes-grandine--03-jaunuolis.webp" alt="" width="1086" height="1448" draggable="false"></span></span></button>
+          <button type="button" class="chain-piece chain-moteris" id="chain-piece-moteris" aria-label="Moteris" aria-pressed="false" draggable="true"><span class="chain-portrait"><span class="chain-cutout"><img src="asset--05-vienybes-grandine--04-moteris.webp" alt="" width="1254" height="1254" draggable="false"></span></span></button>
+          <button type="button" class="chain-piece chain-vyras" id="chain-piece-vyras" aria-label="Vyras" aria-pressed="false" draggable="true"><span class="chain-portrait"><span class="chain-cutout"><img src="asset--05-vienybes-grandine--05-vyras.webp" alt="" width="1254" height="1254" draggable="false"></span></span></button>
+          <button type="button" class="chain-piece chain-senele" id="chain-piece-senele" aria-label="Senelė" aria-pressed="false" draggable="true"><span class="chain-portrait"><span class="chain-cutout"><img src="asset--05-vienybes-grandine--06-senele.webp" alt="" width="1254" height="1254" draggable="false"></span></span></button>
+        </section>
+        <section class="bridge-options" id="bridgeOptions" aria-label="Poelgių pasirinkimai" hidden>
+          <div class="bridge-option-set" id="bridge-group-pagalba" role="group" aria-label="Pasirink poelgį" hidden>
+            <button type="button" class="bridge-option" id="bridge-pagalba-tinka" aria-label="Mergaitė padeda pargriuvusiam berniukui atsikelti.">
+              <img src="asset--04-vienybes-tiltas--korteles--pagalba-tinka.webp" alt="" width="1254" height="1254">
+            </button>
+            <button type="button" class="bridge-option" id="bridge-pagalba-netinka" aria-label="Mergaitė juokiasi ir rodo pirštu į pargriuvusį berniuką.">
+              <img src="asset--04-vienybes-tiltas--korteles--pagalba-netinka.webp" alt="" width="1254" height="1254">
+            </button>
+          </div>
+          <div class="bridge-option-set" id="bridge-group-dalijimasis" role="group" aria-label="Pasirink poelgį" hidden>
+            <button type="button" class="bridge-option" id="bridge-dalijimasis-tinka" aria-label="Berniukas duoda mergaitei žaislinį automobilį.">
+              <img src="asset--04-vienybes-tiltas--korteles--dalijimasis-tinka.webp" alt="" width="1254" height="1254">
+            </button>
+            <button type="button" class="bridge-option" id="bridge-dalijimasis-netinka" aria-label="Berniukas laikosi žaislo ir nusisuka nuo mergaitės.">
+              <img src="asset--04-vienybes-tiltas--korteles--dalijimasis-netinka.webp" alt="" width="1254" height="1254">
+            </button>
+          </div>
+          <div class="bridge-option-set" id="bridge-group-draugyste" role="group" aria-label="Pasirink poelgį" hidden>
+            <button type="button" class="bridge-option" id="bridge-draugyste-tinka" aria-label="Du vaikai kviečia mergaitę žaisti su kamuoliu.">
+              <img src="asset--04-vienybes-tiltas--korteles--draugyste-tinka.webp" alt="" width="1254" height="1254">
+            </button>
+            <button type="button" class="bridge-option" id="bridge-draugyste-netinka" aria-label="Du vaikai palieka mergaitę nuošalyje.">
+              <img src="asset--04-vienybes-tiltas--korteles--draugyste-netinka.webp" alt="" width="1254" height="1254">
+            </button>
+          </div>
+          <div class="bridge-option-set" id="bridge-group-pagarba" role="group" aria-label="Pasirink poelgį" hidden>
+            <button type="button" class="bridge-option" id="bridge-pagarba-tinka" aria-label="Mergaitė žiūri į berniuką, rodantį komunikacijos lentą.">
+              <img src="asset--04-vienybes-tiltas--korteles--pagarba-tinka.webp" alt="" width="1254" height="1254">
+            </button>
+            <button type="button" class="bridge-option" id="bridge-pagarba-netinka" aria-label="Mergaitė nusisuka nuo berniuko, rodančio komunikacijos lentą.">
+              <img src="asset--04-vienybes-tiltas--korteles--pagarba-netinka.webp" alt="" width="1254" height="1254">
+            </button>
+          </div>
+          <div class="bridge-option-set" id="bridge-group-atsakomybe" role="group" aria-label="Pasirink poelgį" hidden>
+            <button type="button" class="bridge-option" id="bridge-atsakomybe-tinka" aria-label="Mergaitė meta šiukšles į šiukšliadėžę.">
+              <img src="asset--04-vienybes-tiltas--korteles--atsakomybe-tinka.webp" alt="" width="1254" height="1254">
+            </button>
+            <button type="button" class="bridge-option" id="bridge-atsakomybe-netinka" aria-label="Mergaitė meta šiukšles ant žemės šalia šiukšliadėžės.">
+              <img src="asset--04-vienybes-tiltas--korteles--atsakomybe-netinka.webp" alt="" width="1254" height="1254">
+            </button>
+          </div>
+        </section>
+      </section>
+    </main>
+    <dialog id="resetDialog" aria-labelledby="resetTitle">
+      <h2 id="resetTitle">Pradėti iš naujo?</h2>
+      <p>Grįši į pirmąją sceną.</p>
+      <div class="dialog-actions">
+        <button type="button" id="cancelReset" class="tool">Ne</button>
+        <button type="button" id="confirmReset" class="primary">Taip</button>
+      </div>
+    </dialog>
+  </div>
+</body>
+</html>
