@@ -7,7 +7,7 @@
   <title>Maža liepsnelė – didelė laisvė | Laisvės kodas</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="book.js"></script>
-  <script defer src="game.js"></script>
+  <script defer src="game.js?v=20261223-progress"></script>
 <style id="lk-author-privacy-style">
 .lk-author-privacy{max-width:1440px;margin:12px auto 0;padding:9px 13px;border-top:1px solid #6f6a58;color:#c7d1dc;font-size:.88rem;line-height:1.55;text-align:left;overflow-wrap:anywhere}
 .lk-author-privacy .lk-author-credit{color:#f3d9a1;font-weight:700;margin:0}
@@ -503,9 +503,17 @@
           </div>
         </section>
       </section>
-    <footer class="lk-author-privacy" aria-label="Autorystė ir privatumo sąlygos"><p class="lk-author-credit">© 2026 Sigita Koroliovė</p><details><summary>Autorystė ir privatumo sąlygos</summary><div class="lk-policy-text"><p>Idėja ir pedagoginis turinys. Sukurta pasitelkiant DI. Visos teisės saugomos, išskyrus atskirai pažymėtų šaltinių licencijas.</p><p><strong>Privatumas.</strong> Žaidimui nereikia paskyros ar registracijos. Užduočių atsakymai ir žaidimo pažanga apdorojami naršyklėje, žaidimo autorei nesiunčiami. Žaidimo kodas nenaudoja reklamos, lankomumo analitikos ar sekimo slapukų.</p><p><strong>Vietinis nustatymas.</strong> Naršyklės vietinėje saugykloje išsaugomas pasirinkimas „Mažiau judesio“. Jį galima pašalinti išvalius šios svetainės duomenis naršyklėje. Knyga ir apdovanojimas parengiami atsisiųsti įrenginyje; įvesti vardo nereikia.</p><p><strong>Svetainės talpinimas.</strong> Jei žaidimas atidaromas „GitHub Pages“, šios paslaugos teikėjas saugumo tikslais fiksuoja ir saugo lankytojo IP adresą. Daugiau: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">„GitHub Pages“ duomenų rinkimas</a> ir <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">„GitHub“ privatumo politika</a>.</p><p><strong>Išorinės nuorodos.</strong> Atidarius kitų svetainių nuorodas taikomos tų svetainių privatumo sąlygos.</p><p>Klausimams apie žaidimą: <a href="https://www.korsigita.com/" target="_blank" rel="noopener noreferrer">www.korsigita.com</a>.</p><p class="lk-policy-date">Atnaujinta 2026-12-21.</p></div></details></footer>
+    <footer class="lk-author-privacy" aria-label="Autorystė ir privatumo sąlygos"><p class="lk-author-credit">© 2026 Sigita Koroliovė</p><details><summary>Autorystė ir privatumo sąlygos</summary><div class="lk-policy-text"><p>Idėja ir pedagoginis turinys. Sukurta pasitelkiant DI. Visos teisės saugomos, išskyrus atskirai pažymėtų šaltinių licencijas.</p><p><strong>Privatumas.</strong> Žaidimui nereikia paskyros ar registracijos. Užduočių atsakymai ir žaidimo pažanga apdorojami naršyklėje, žaidimo autorei nesiunčiami. Žaidimo kodas nenaudoja reklamos, lankomumo analitikos ar sekimo slapukų.</p><p><strong>Vietinis nustatymas.</strong> Naršyklės vietinėje saugykloje išsaugomas pasirinkimas „Mažiau judesio“ ir žaidimo pažanga, įskaitant pasirinktus atsakymus. Duomenys nesiunčiami žaidimo autorei. Mokinio vardas nesaugomas. Pasirinkus „Pradėti iš naujo“ ankstesnė pažanga ištrinama. Jį galima pašalinti išvalius šios svetainės duomenis naršyklėje. Knyga ir apdovanojimas parengiami atsisiųsti įrenginyje; įvesti vardo nereikia.</p><p><strong>Svetainės talpinimas.</strong> Jei žaidimas atidaromas „GitHub Pages“, šios paslaugos teikėjas saugumo tikslais fiksuoja ir saugo lankytojo IP adresą. Daugiau: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">„GitHub Pages“ duomenų rinkimas</a> ir <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">„GitHub“ privatumo politika</a>.</p><p><strong>Išorinės nuorodos.</strong> Atidarius kitų svetainių nuorodas taikomos tų svetainių privatumo sąlygos.</p><p>Klausimams apie žaidimą: <a href="https://www.korsigita.com/" target="_blank" rel="noopener noreferrer">www.korsigita.com</a>.</p><p class="lk-policy-date">Atnaujinta 2026-12-23.</p></div></details></footer>
 </main>
-    <dialog id="resetDialog" aria-labelledby="resetTitle">
+    <dialog id="resumeProgressDialog" aria-labelledby="resumeProgressTitle" style="max-width:min(550px,92vw)">
+ <h2 id="resumeProgressTitle">Tęskime kelionę!</h2><p id="resumeProgressText"></p>
+ <p>Tavo pažanga išsaugota šioje naršyklėje. Jei žaisti pradeda kitas mokinys, pasirinkite „Pradėti iš naujo“.</p>
+ <div class="actions dialog-actions" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+ <button class="primary-btn" id="resumeProgressContinue" type="button" style="padding:12px 20px;font-size:1rem;font-weight:700">Tęsti žaidimą</button>
+ <button class="secondary-btn" id="resumeProgressNew" type="button" style="padding:12px 20px;font-size:1rem">Pradėti iš naujo</button></div>
+ </dialog>
+ <p id="progressStorageNotice" role="status" hidden style="margin:12px auto;max-width:900px;color:#ffe4a3;text-align:center">Naršyklė neleidžia išsaugoti pažangos. Galima žaisti, bet pažanga neišliks.</p>
+ <dialog id="resetDialog" aria-labelledby="resetTitle">
       <h2 id="resetTitle">Pradėti iš naujo?</h2>
       <p>Grįši į pirmąją sceną.</p>
       <div class="dialog-actions">
