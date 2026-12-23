@@ -610,7 +610,7 @@
     if(!readerAvailable())return;
     const next=readerIndex+delta;
     if(next<0||next>=LaisvesBook.TITLES.length)return;
-    readerIndex=next;drawReaderPage();
+    readerIndex=next;drawReaderPage();saveProgress();
     if(delta>0&&readerIndex===LaisvesBook.TITLES.length-1)focusControl(el.readerPrev);
     if(delta<0&&readerIndex===0)focusControl(el.readerNext);
   }
@@ -659,7 +659,7 @@
   // The modular source links the original PNG. The standalone HTML embeds
   // exactly the same bytes and provides a Blob URL with an open-image fallback.
   function getAwardHref(){
-    const original=el.awardDownload.getAttribute("data-award-source")||"asset--finalas--apdovanojimas.png";
+    const original=el.awardDownload.getAttribute("data-award-source")||"assets--finalas--apdovanojimas.png";
     if(!original.startsWith("data:image/png;base64,"))return original;
     if(awardObjectUrl)return awardObjectUrl;
     try{
@@ -778,6 +778,7 @@
     } else if(p==="final"){
       el.instruction.textContent="";
     }
+    saveProgress();
   }
   function finishLater(next,ms){
     const token=++state.transition;
@@ -844,7 +845,7 @@
   el.readerBack.addEventListener("click",closeReader);
   el.readerPrev.addEventListener("click",()=>turnReaderPage(-1));
   el.readerNext.addEventListener("click",()=>turnReaderPage(1));
-  el.readerZoom.addEventListener("click",()=>{if(readerAvailable()){readerZoomed=!readerZoomed;showReaderControls();}});
+  el.readerZoom.addEventListener("click",()=>{if(readerAvailable()){readerZoomed=!readerZoomed;showReaderControls();saveProgress();}});
   el.readerPdf.addEventListener("click",downloadBookPDF);
   [el.readerPdfDownload,el.readerPdfOpen].forEach(link=>link.addEventListener("click",event=>{
     if(!readerAvailable()||!readerPdfUrl)event?.preventDefault?.();
@@ -979,5 +980,74 @@
     try{if(document.fullscreenElement)await document.exitFullscreen();else await el.game.requestFullscreen();}catch{el.fullscreen.hidden=true;}
   });
   document.addEventListener("fullscreenchange",()=>{el.fullscreen.textContent=document.fullscreenElement?"Išeiti iš viso ekrano":"Visas ekranas";});
-  resetFlag();resetVoice();resetChoices();resetBridge();resetChain();resetHistory();resetFlower();resetMemorial();resetFinal();setMotion();render();
+  // Only game state is stored; no personal identifiers or downloaded files.
+  const SAVE_KEY="laisves-kodas-i:progress:v1";
+  let resumeData=null,saveEnabled=false,storageAvailable=true;
+  const phaseNames={ready:"Laisvės knygos pradžia",opened:"Laisvės knygos pradžia",page1:"Mano Lietuva",page2:"Mano balsas",page3:"Aš galiu rinktis",page4:"Laisvę saugome kartu",page5:"Kartu esame stiprūs",page6:"Naktis, kurios nepamiršome",page7:"Neužmiršk",page8:"Atminimo žvakutė",final:"Mano laisvės knyga"};
+  const snapshotKeys=Object.keys(state).filter(k=>!["reduced","transition","timer"].includes(k));
+  function progressSnapshot(){
+    const data=Object.fromEntries(snapshotKeys.map(k=>[k,state[k] instanceof Set?[...state[k]]:state[k]]));
+    data.phase=state.phase==="igniting"?"ready":state.phase==="opening"?"opened":state.phase;
+    data.flagOrder=Array.from(el.tray.children,b=>b.id.slice("color-".length));
+    data.readerIndex=readerIndex;data.readerZoomed=readerZoomed;
+    return {version:1,data};
+  }
+  const intRange=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+  const uniqueSubset=(a,allowed)=>Array.isArray(a)&&a.every(x=>allowed.includes(x))&&new Set(a).size===a.length;
+  const permutation=(a,allowed)=>uniqueSubset(a,allowed)&&a.length===allowed.length;
+  const planValid=(a,plans)=>Array.isArray(a)&&(a.length===0||plans.some(p=>p.join(",")===a.join(",")));
+  function validateProgress(record){
+    if(!record||record.version!==1||!record.data)throw Error("version");
+    const s=record.data;
+    const valid=Object.hasOwn(phaseNames,s.phase)&&snapshotKeys.every(k=>Object.hasOwn(s,k))&&
+      ["complete","voiceAnswered","voiceComplete","choiceComplete","bridgeAnswered","bridgeComplete","chainComplete","historyAnswered","flowerComplete","memorialLit"].every(k=>typeof s[k]==="boolean")&&
+      ["feedback","voiceFeedback","bridgeFeedback","chainFeedback","historyFeedback","flowerFeedback"].every(k=>typeof s[k]==="string"&&s[k].length<500)&&
+      Array.isArray(s.placed)&&s.placed.length===3&&s.placed.every((v,i)=>v===null||v===FLAG_ORDER[i])&&s.complete===s.placed.every(Boolean)&&
+      (s.selected===null||FLAG_ORDER.includes(s.selected)&&!s.placed.includes(s.selected))&&
+      permutation(s.flagOrder,FLAG_ORDER)&&intRange(s.voiceIndex,4)&&uniqueSubset(s.voiceMatched,VOICE_METHODS)&&permutation(s.voiceOrder,VOICE_METHODS)&&Number.isInteger(s.voiceLastCorrectPosition)&&s.voiceLastCorrectPosition>=-1&&s.voiceLastCorrectPosition<=4&&
+      intRange(s.choiceIndex,4)&&s.choiceValues&&typeof s.choiceValues==="object"&&!Array.isArray(s.choiceValues)&&Object.entries(s.choiceValues).every(([k,v])=>CHOICE_QUESTIONS.some(q=>q.key===k&&q.options.some(o=>o[0]===v)))&&
+      (s.choiceSelected===null||CHOICE_QUESTIONS[s.choiceIndex].options.some(o=>o[0]===s.choiceSelected))&&
+      intRange(s.bridgeIndex,4)&&intRange(s.bridgeEarned,5)&&planValid(s.bridgePlan,BRIDGE_PLANS)&&planValid(s.bridgeLastPlan,BRIDGE_PLANS)&&
+      uniqueSubset(s.chainPlaced,CHAIN_KEYS)&&permutation(s.chainOrder,CHAIN_KEYS)&&(s.chainSelected===null||CHAIN_KEYS.includes(s.chainSelected))&&s.chainComplete===(s.chainPlaced.length===6)&&
+      ["intro","story","quiz-intro","quiz","review","summary"].includes(s.historyMode)&&intRange(s.historyIndex,5)&&intRange(s.historyQuestionIndex,3)&&planValid(s.historyPlan,HISTORY_PLANS)&&planValid(s.historyLastPlan,HISTORY_PLANS)&&
+      Array.isArray(s.flowerFilled)&&s.flowerFilled.length===5&&uniqueSubset(s.flowerFilled.filter(x=>x!==null),PETAL_IDS)&&s.flowerComplete===s.flowerFilled.every(x=>x!==null)&&(s.flowerSelected===null||PETAL_IDS.includes(s.flowerSelected))&&Number.isInteger(s.flowerMistakes)&&s.flowerMistakes>=0&&
+      ["book","award","reader"].includes(s.finalMode)&&intRange(s.readerIndex,LaisvesBook.TITLES.length-1)&&typeof s.readerZoomed==="boolean";
+    if(!valid)throw Error("invalid");
+    const n=Number(s.phase.slice(4))||(s.phase==="final"?9:0);
+    if((n>=2&&!s.complete)||(n>=3&&!s.voiceComplete)||(n>=4&&!s.choiceComplete)||(n>=5&&!s.bridgeComplete)||(n>=6&&!s.chainComplete)||(n>=7&&!(s.historyMode==="summary"&&s.historyAnswered))||(n>=8&&!s.flowerComplete)||(n>=9&&!s.memorialLit)||(n>=4&&s.bridgePlan.length!==5)||(["quiz","review","summary"].includes(s.historyMode)&&s.historyPlan.length!==4))throw Error("sequence");
+    return s;
+  }
+  function saveProgress(){
+    if(!saveEnabled||resumeData||!storageAvailable)return;
+    try{
+      if(state.phase==="start")localStorage.removeItem(SAVE_KEY);
+      else localStorage.setItem(SAVE_KEY,JSON.stringify(progressSnapshot()));
+    }catch{storageAvailable=false;const warning=get("progressStorageNotice");if(warning)warning.hidden=false;}
+  }
+  function restoreProgress(s){
+    for(const k of snapshotKeys)state[k]=["voiceMatched","chainPlaced"].includes(k)?new Set(s[k]):s[k];
+    s.flagOrder.forEach(c=>el.tray.appendChild(colors[c]));
+    el.voiceOptions.replaceChildren(...s.voiceOrder.map((k,i)=>{const b=voiceElements[k].option;b.style.order=String(i);return b;}));
+    if(s.bridgePlan.length)arrangeBridgePair();
+    el.chainTray.replaceChildren(...s.chainOrder.map((k,i)=>{const b=chainElements[k].piece;b.style.order=String(i);return b;}));
+    if(s.historyPlan.length)historyElements.forEach((v,i)=>{const o=s.historyPlan[i]===0?[v.good,v.bad]:[v.bad,v.good];o.forEach((b,j)=>b.style.order=String(j));v.group.replaceChildren(...o);});
+    readerIndex=s.readerIndex;readerZoomed=s.readerZoomed;
+    render();
+    if(readerAvailable())drawReaderPage();
+    const pages={page1:el.page,page2:el.pageTwo,page3:el.pageThree,page4:el.pageFour,page5:el.pageFive,page6:el.pageSix,page7:el.pageSeven,page8:el.pageEight,final:el.finalWorld};
+    if(pages[s.phase])focusPage(pages[s.phase]);else focusControl(s.phase==="ready"?el.book:el.action);
+  }
+  function initProgress(){
+    const dialog=get("resumeProgressDialog"),msg=get("resumeProgressText");
+    if(!dialog||!msg)return;
+    try{const raw=localStorage.getItem(SAVE_KEY);if(raw)resumeData=validateProgress(JSON.parse(raw));}
+    catch{try{localStorage.removeItem(SAVE_KEY);}catch{storageAvailable=false;}const notice=get("progressStorageNotice");if(notice){notice.hidden=false;notice.textContent=storageAvailable?"Ankstesnės pažangos atkurti nepavyko. Galima pradėti naują žaidimą.":"Naršyklė neleidžia išsaugoti pažangos. Galima žaisti, bet pažanga neišliks.";}}
+    get("resumeProgressContinue").addEventListener("click",()=>{const data=resumeData;resumeData=null;dialog.close();if(data)restoreProgress(data);});
+    get("resumeProgressNew").addEventListener("click",()=>{if(!window.confirm("Pradėti iš naujo? Išsaugota pažanga bus ištrinta."))return;resumeData=null;dialog.close();reset();});
+    dialog.addEventListener("cancel",e=>e.preventDefault());
+    if(resumeData){msg.textContent="Tęsiamas puslapis: "+phaseNames[resumeData.phase]+".";dialog.showModal();}
+    saveEnabled=true;
+  }
+
+  resetFlag();resetVoice();resetChoices();resetBridge();resetChain();resetHistory();resetFlower();resetMemorial();resetFinal();setMotion();render();initProgress();
 })();
